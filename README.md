@@ -31,6 +31,7 @@ The script checks the archive’s SHA-256 checksums, applies the documented ruli
 | Full corpus by legal standard, stage, and evidentiary disposition | [admissibility_by_standard_and_stage.csv](results/reference/admissibility_by_standard_and_stage.csv) |
 | Party showings and court treatment of reliability arguments by legal standard and stage | [reliability_arguments_by_standard_and_stage.csv](results/reference/reliability_arguments_by_standard_and_stage.csv) |
 | Paired reliability-argument counts under Daubert and state equivalents | [reliability_pairs.csv](results/reference/reliability_pairs.csv) |
+| Court credit when only one argument is documented | [single_reliability_arguments.csv](results/reference/single_reliability_arguments.csv) |
 | Interactive charts, filters, and evidence passages | [Standalone dashboard](dashboard-site/dist/index.html) |
 | Exact CourtListener queries and supplemental source register | `audit/opinion_search_state.json` and `audit/supplemental_sources.csv` inside the release archive |
 
@@ -59,11 +60,13 @@ The [reliability annotations](data/annotations/reliability_arguments.csv) supple
 python3 -m scripts.reproduce_reliability
 ```
 
-This offline command writes the three reliability tables above to `results/reproduced/`. It takes about a second with the same setup as the descriptive reproduction. The stage rows count evidence items. A case may contribute separate trial and appellate rulings. A court can credit an argument even when its opinion leaves who presented it unclear. For each argument, the table reports all court treatment and also shows the subset with documented proponent presentation.
+This offline command writes the four reliability tables above to `results/reproduced/`. It takes about a second with the same setup as the descriptive reproduction. The stage rows count evidence items. A case may contribute separate trial and appellate rulings. A court can credit an argument even when its opinion leaves who presented it unclear. For each argument, the table reports all court treatment and also shows the subset with documented proponent presentation.
 
 The paired comparison covers the 54 items evaluated under federal *Daubert*/Rule 702 or a state equivalent. It yielded 7 complete trial pairs and 11 complete appellate pairs. The pooled analysis retained the earliest eligible pair per prosecution. Among those 17 pairs, courts credited both arguments in 15 and rejected both in 2. With zero discordant pairs, the table reports descriptive counts. The *Frye*, hybrid, and other state-law results are reported in their own strata.
 
 Among the 48 challenged items in the *Frye* stratum, courts credited general acceptance in 19 and empirical validation in 12. In 6 items, the court used validation to support general acceptance, with 3 at trial and 3 on appeal. For example, the New York Court of Appeals in *Wakefield* pointed to studies that produced reproducible results on known samples. In *Rochat*, the New Jersey appellate court found the offered internal validation and subcommittee approval insufficient to establish broad acceptance. [People v. Wakefield](https://www.courtlistener.com/opinion/6462755/the-people-v-john-wakefield/) · [State v. Rochat](https://www.courtlistener.com/opinion/6246372/state-of-new-jersey-v-daniel-rochat-13-07-1002-bergen-county-and/)
+
+The single-argument table counts items with one documented proponent argument. Its `confirmed_only` rows are the subset for which the decision expressly establishes that the proponent omitted the other argument. The percentage divides the credited count by the sum of credited and rejected items. The table also reports unresolved court responses, so readers can see how much of each sample the percentage covers. Court credit measures the court’s treatment of the argument itself. The breakdowns by standard and stage show which rulings contribute to the overall percentages.
 
 ## Collecting and annotating new records
 

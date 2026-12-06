@@ -168,6 +168,51 @@ def summarize_arguments(reviewed):
     return results
 
 
+def summarize_single_arguments(reviewed):
+    """Report court credit when exactly one proponent argument is documented."""
+    acceptance, validation = FACTORS
+    other_argument = {acceptance: validation, validation: acceptance}
+    groups = {
+        (cohort, "all", "all", factor): []
+        for cohort in ("only_documented", "confirmed_only") for factor in FACTORS
+    }
+    for row in reviewed:
+        for factor, other in other_argument.items():
+            other_showing = row[f"proponent_raised_{other}"]
+            if row[f"proponent_raised_{factor}"] != "yes" or other_showing == "yes":
+                continue
+            cohorts = ["only_documented"]
+            if other_showing == "no":
+                cohorts.append("confirmed_only")
+            standard = row["admissibility_standard"]
+            for cohort in cohorts:
+                for stratum in (("all", "all"), (standard, "all"), (standard, row["court_stage"])):
+                    key = (cohort, *stratum, factor)
+                    groups.setdefault(key, []).append(row)
+
+    results = []
+    for (cohort, standard, stage, factor), rows in sorted(groups.items()):
+        counts = Counter(row[f"court_treatment_{factor}"] for row in rows)
+        resolved = counts["credited"] + counts["rejected"]
+        results.append({
+            "cohort": cohort,
+            "admissibility_standard": standard,
+            "court_stage": stage,
+            "argument": factor,
+            "items": len(rows),
+            "distinct_prosecutions": len({row["prosecution_id"] for row in rows}),
+            "other_argument_expressly_absent": sum(
+                row[f"proponent_raised_{other_argument[factor]}"] == "no" for row in rows
+            ),
+            "credited": counts["credited"],
+            "rejected": counts["rejected"],
+            "unclear": counts["unclear"],
+            "resolved": resolved,
+            "pct_credited_among_resolved": round(100 * counts["credited"] / resolved, 1) if resolved else "",
+        })
+    return results
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, default=ROOT / "results/reproduced")
@@ -183,6 +228,7 @@ def main():
             ]),
             "admissibility_by_standard_and_stage": summarize_corpus(items, config["outcome_groups"]),
             "reliability_arguments_by_standard_and_stage": summarize_arguments(reviewed),
+            "single_reliability_arguments": summarize_single_arguments(reviewed),
         }
         args.output_dir.mkdir(parents=True, exist_ok=True)
         for name, rows in tables.items():
