@@ -1,0 +1,8 @@
+code,credited,rejected,unclear,Total
+known_or_potential_error_rate,9,26,9,44
+lack_of_source_code_or_black_box,5,11,0,16
+novelty_of_technique,9,19,2,30
+outside_validated_conditions,6,1,1,8
+pcast_or_nrc_reports,0,6,5,11
+vendor_or_developer_bias,3,7,0,10
+Total,32,70,17,119

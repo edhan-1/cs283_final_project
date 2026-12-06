@@ -1,0 +1,123 @@
+== 4.1 Composition ==
+Eligible items: 270 | rulings: 258 | contested: 181 | reliability challenges (R): 123 from 122 opinions
+R filed 2012-2026, median 2021
+Court level x jurisdiction:
+ jurisdiction_system  federal  state
+court_level                        
+False                     10     89
+True                      15      9
+Technology: {'dna': 80, 'cell_site_location_modeling': 22, 'gunshot_detection': 10, 'other_algorithmic': 8, 'cybercheck': 2, 'ballistic_imaging_3d': 1}
+Offered by: {'prosecution': 121, 'defense': 1, 'unclear': 1}
+Standard: {'frye': 48, 'state_daubert_equivalent': 27, 'daubert_fre_702': 25, 'none_applied': 11, 'other_state_test': 9, 'frye_plus_or_hybrid': 3}
+Trial outcomes: {'admitted_after_challenge': 17, 'excluded': 5, 'excluded_in_part': 1, 'admitted_with_limitations': 1}
+Appellate outcomes: {'admission_affirmed_on_appeal': 62, 'admission_error_harmless': 14, 'admission_error_reversible': 9, 'not_reached': 5, 'remanded_for_admissibility_hearing': 4, 'issue_waived_or_unpreserved': 2, 'unclear': 1, 'exclusion_reversed_on_appeal': 1, 'exclusion_affirmed_on_appeal': 1}
+Hardy items in R: ['4858869/1', '4866383/1', '4890305/1']
+
+== 4.2 Confirmatory test and sensitivity analyses (Table B1) ==
+                sample   n            S              D  S_only  D_only  both  neither p_one_sided   S_minus_D_pp
+Reliability challenges 123 80% [73, 87]   56% [47, 65]      37       7    62       17      < .001 +24 [+14, +34]
+    Hardy counted once 121 80% [72, 86]   57% [48, 65]      35       7    62       17      < .001 +23 [+13, +33]
+       State appellate  89 80% [70, 87]   43% [33, 53]      35       2    36       16      < .001 +37 [+25, +47]
+     Federal appellate  10 80% [49, 94]   70% [40, 89]       2       1     6        1        0.50 +10 [-26, +44]
+                 Trial  24 83% [64, 93] 100% [86, 100]       0       4    20        0        1.00  -17 [-36, +0]
+  One item per opinion 122 81% [73, 87]   57% [48, 65]      37       7    62       16      < .001 +25 [+14, +34]
+         Excluding DNA  43 81% [67, 90]   49% [35, 63]      16       2    19        6      < .001 +33 [+14, +48]
+Named standard applied 112 84% [76, 90]   61% [51, 69]      33       7    61       11      < .001 +23 [+13, +33]
+   All contested items 181 67% [60, 74]   41% [34, 48]      56       8    66       51      < .001 +27 [+18, +34]
+
+Naive coding:
+                                  sample   n            S            D  S_only  D_only  both  neither p_one_sided   S_minus_D_pp
+Naive coding (every mention = reliance) 123 80% [73, 87] 59% [50, 67]      34       7    65       17      < .001 +22 [+12, +31]
+
+== 4.3 Appellate items by standard ==
+                   sample  n            S            D  S_only  D_only  both  neither p_one_sided   S_minus_D_pp
+Appellate, Frye or hybrid 44 77% [63, 87] 39% [26, 53]      18       1    16        9      < .001 +39 [+21, +53]
+  Appellate, Daubert-type 35 89% [74, 95] 69% [52, 81]       9       2    22        2        0.03  +20 [+1, +38]
+ Appellate, other or none 20 70% [48, 85]  20% [8, 42]      10       0     4        6      < .001 +50 [+22, +68]
+Prior judicial acceptance among appellate Frye items: 29
+
+Table B2:
+                                             code    appellate        trial
+    developmental_or_internal_validation_studies 22% [15, 31] 83% [64, 93]
+                      peer_reviewed_publications 24% [17, 34] 67% [47, 82]
+                   known_or_potential_error_rate 29% [21, 39] 58% [39, 76]
+                                     testability 25% [18, 35] 46% [28, 65]
+                 standards_controlling_operation 18% [12, 27] 42% [24, 61]
+                       prior_judicial_acceptance 55% [45, 64] 67% [47, 82]
+                      government_or_lab_adoption 25% [18, 35] 42% [24, 61]
+                           expert_qualifications 29% [21, 39] 25% [12, 45]
+                goes_to_weight_not_admissibility 26% [19, 36] 38% [21, 57]
+cross_examination_and_contrary_evidence_adequate 19% [13, 28] 50% [31, 69]
+                            fit_to_facts_of_case 37% [28, 47] 58% [39, 76]
+                   harmless_given_other_evidence 30% [22, 40]   0% [0, 14]
+                    outside_validated_conditions    2% [1, 7]  21% [9, 40]
+                            pcast_or_nrc_reports   5% [2, 11] 25% [12, 45]
+        general_acceptance_in_relevant_community 52% [42, 61] 83% [64, 93]
+                      hearing_or_expert_required    3% [1, 9]   0% [0, 14]
+ independent_corroboration_or_human_verification 22% [15, 31]  17% [7, 36]
+                lack_of_source_code_or_black_box  14% [9, 22]   8% [2, 26]
+       machine_output_not_hearsay_or_testimonial    2% [1, 7]   0% [0, 14]
+                            novelty_of_technique 22% [15, 31] 29% [15, 49]
+                   operational_or_commercial_use   4% [2, 10]   4% [1, 20]
+                                           other    2% [1, 7]   0% [0, 14]
+                                  procedural_bar   5% [2, 11]   0% [0, 14]
+                         statutory_admissibility    1% [0, 6]   0% [0, 14]
+                         unrelated_evidence_rule    1% [0, 6]   0% [0, 14]
+                        vendor_or_developer_bias   7% [3, 14]  12% [4, 31]
+
+== 4.4 Direction of reliability concerns (Table B3) ==
+Contested items with a concern: 71 | labels: 119
+direction                         credited  rejected  unclear  Total
+code                                                                
+known_or_potential_error_rate            9        26        9     44
+lack_of_source_code_or_black_box         5        11        0     16
+novelty_of_technique                     9        19        2     30
+outside_validated_conditions             6         1        1      8
+pcast_or_nrc_reports                     0         6        5     11
+vendor_or_developer_bias                 3         7        0     10
+Total                                   32        70       17    119
+Counting Hardy once: {'rejected': 70, 'credited': 30, 'unclear': 17}
+
+Items with a credited concern (Hardy once): 17; excluded / error / remanded: 13 (76% [53, 90])
+Credited-concern items and outcomes:
+                                                                                            case                             outcome
+key                                                                                                                                
+10105367/1                                                     United States v. Jazzmon Russell  remanded_for_admissibility_hearing
+10827164/1                                                                      State v. Gaines          admission_error_reversible
+10983480/1                                                    United States v. Roman Sterlingov        admission_affirmed_on_appeal
+11098348/1                                                  United States v. Daniel Gissantaner                            excluded
+2000000003/1                                                   United States v. Francisco Ortiz                            excluded
+2000000004/1                                                          United States v. Johnston                            excluded
+4474530/1                                                               United States v. Morgan           admitted_with_limitations
+4524923/1                                                                      People v. Wilson  remanded_for_admissibility_hearing
+4740566/1                                                         The People v. Cadman Williams            admission_error_harmless
+4746608/1     STATE OF NEW JERSEY VS. DAVID GHIGLIOTTY (17-02-0154, UNION COUNTY AND STATEWIDE)  remanded_for_admissibility_hearing
+4837151/1                                                  SAMUEL M. WALKER v. STATE OF FLORIDA        admission_affirmed_on_appeal
+4853794/1                                                                 People v. Ortiz CA2/3        admission_affirmed_on_appeal
+4858869/1                                                                       People v. Hardy          admission_error_reversible
+6246372/1        STATE OF NEW JERSEY v. DANIEL ROCHAT (13-07-1002, BERGEN COUNTY AND STATEWIDE)          admission_error_reversible
+6316124/1                                                                     People v. Collins                            excluded
+7336104/1                                                             United States v. Williams                            excluded
+9476554/1                                                             Commonwealth v. Arrington        exclusion_affirmed_on_appeal
+
+Items with a rejected concern and none credited: 48
+  cite prior judicial acceptance: 33
+  cite weight or cross-examination: 27
+  also rely on a Daubert factor: 42
+
+== 4.5 / 3.2 Recoded 'other' and admission without reliability review ==
+Recoded categories (all contested, n=181): {'machine_output_not_hearsay_or_testimonial': 8, 'lay_or_authentication_foundation': 8, 'procedural_bar': 11, 'hearing_or_expert_required': 4, 'statutory_admissibility': 1, 'operational_or_commercial_use': 5, 'unrelated_evidence_rule': 13, 'other': 2}
+Admitted via hearsay / confrontation / authentication / lay route with no Daubert-factor reliance: 11 items in 10 rulings (Weeden appears at two court levels, so 9 cases)
+                                   caseName                 technology_category                      outcome
+                         Com. v. Grubbs, J. automated_license_plate_recognition admission_affirmed_on_appeal
+                            State v. Petzke                   gunshot_detection admission_affirmed_on_appeal
+           United States v. Marchello Moore automated_license_plate_recognition admission_affirmed_on_appeal
+State of Missouri v. Davon R. Griffin-Curry                   gunshot_detection admission_affirmed_on_appeal
+                  State v. Adrien Stillwell            probabilistic_genotyping admission_affirmed_on_appeal
+                          State v. Rosemond automated_license_plate_recognition admission_affirmed_on_appeal
+                         Com. v. Weeden, A.                   gunshot_detection admission_affirmed_on_appeal
+               State v. George Steven Burch                   other_algorithmic admission_affirmed_on_appeal
+          Commonwealth v. Weeden, A., Aplt.                   gunshot_detection admission_affirmed_on_appeal
+             United States v. Charis Mapson automated_license_plate_recognition admission_affirmed_on_appeal
+             United States v. Charis Mapson automated_license_plate_recognition admission_affirmed_on_appeal
+'other' remaining in primary sample: 2 of 123

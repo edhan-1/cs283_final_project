@@ -1,0 +1,120 @@
+cluster_id,item_no,code,direction,note
+10089542,1,novelty_of_technique,rejected,Treated phone-location testimony as nonnovel
+10105367,1,outside_validated_conditions,credited,Lab validated up to 3 contributors; sample had 4; remanded
+10353916,1,known_or_potential_error_rate,unclear,Summary cites testing but no error-rate finding
+10353916,1,lack_of_source_code_or_black_box,rejected,Independent validation suffices without explaining proprietary algorithm
+10381887,1,known_or_potential_error_rate,rejected,Cites decisions finding low error rate
+10606033,1,known_or_potential_error_rate,rejected,Testing and false-positive experience supported reliability; criticisms to weight
+10670084,1,known_or_potential_error_rate,rejected,Validation showed no false positives or negatives
+10670084,1,vendor_or_developer_bias,rejected,Developer-run validation does not preclude general acceptance
+10670084,1,novelty_of_technique,rejected,Found generally accepted after Frye review
+10761995,1,lack_of_source_code_or_black_box,rejected,EuroForMix code is open source
+10783477,1,novelty_of_technique,rejected,Defense failed to show novelty; dispute goes to weight
+10783477,1,pcast_or_nrc_reports,rejected,Court relied on multi-lab response to PCAST
+10783479,1,novelty_of_technique,rejected,Defense failed to show novelty; dispute goes to weight
+10783479,1,pcast_or_nrc_reports,rejected,Court relied on multi-lab response to PCAST
+10815644,1,known_or_potential_error_rate,rejected,Low false-positive rate favored admission
+10815644,1,lack_of_source_code_or_black_box,rejected,Testing possible without source code
+10815644,1,vendor_or_developer_bias,rejected,Vendor authorship left to cross-examination
+10827164,1,known_or_potential_error_rate,credited,Anecdotal officer accounts gave no quantified accuracy; reversed
+10827164,1,lack_of_source_code_or_black_box,credited,Officers could not explain how software worked
+10983480,1,known_or_potential_error_rate,credited,No known error rate or peer review; admitted anyway on other grounds
+10983480,1,novelty_of_technique,unclear,Novelty raised; court relied on widespread use
+11098348,1,vendor_or_developer_bias,credited,Limited independent review
+11098348,1,known_or_potential_error_rate,credited,Open questions on false-positive/negative rates for comparable samples
+11098348,1,outside_validated_conditions,credited,Validation did not cover low-template 7% minor contributor
+11098348,1,novelty_of_technique,credited,Application remains controversial
+11098348,1,pcast_or_nrc_reports,unclear,Code present; summary does not state how PCAST was used
+2000000001,1,known_or_potential_error_rate,rejected,False inclusions acceptably rare; numeric error rate unnecessary
+2000000001,1,pcast_or_nrc_reports,rejected,PCAST Response Study validation supported reliability
+2000000002,1,known_or_potential_error_rate,rejected,Specificity studies showed false-inclusion rates
+2000000003,1,known_or_potential_error_rate,credited,Studies showed frequent undercounting in complex mixtures
+2000000003,1,outside_validated_conditions,credited,No validation for six contributors; excluded
+2000000003,1,pcast_or_nrc_reports,unclear,Code present; summary does not state how PCAST was used
+2000000004,1,known_or_potential_error_rate,unclear,Summary does not address error rate directly
+2000000004,1,outside_validated_conditions,credited,Unknown-related-person feature and allele sharing not validated; excluded
+2000000004,1,pcast_or_nrc_reports,unclear,Code present; summary does not state how PCAST was used
+2000000005,1,known_or_potential_error_rate,rejected,Validation studies reported low error rates
+2000000005,1,pcast_or_nrc_reports,rejected,Contributions above PCAST 20% threshold
+2000000008,1,known_or_potential_error_rate,unclear,Summary does not address error rate directly
+2000000008,1,pcast_or_nrc_reports,rejected,Read PCAST as supporting simple mixtures like these
+2000000011,1,known_or_potential_error_rate,rejected,Error rate calculable and consistent
+2000000011,1,vendor_or_developer_bias,rejected,Developer participation did not defeat peer review
+2000000012,1,known_or_potential_error_rate,rejected,Lower error rates for version used; objections to weight
+2000000014,1,known_or_potential_error_rate,unclear,Repeatedly tested; no explicit error-rate finding
+3213996,1,known_or_potential_error_rate,rejected,25-meter margin of error disclosed to jury
+4323788,1,known_or_potential_error_rate,rejected,Reported location precision; residual concerns to weight
+4401438,1,novelty_of_technique,rejected,Treated as established technique
+4445250,1,novelty_of_technique,rejected,Relied on prior rulings finding FST nonnovel
+4465818,1,novelty_of_technique,rejected,Relied on prior rulings finding FST nonnovel
+4474530,1,known_or_potential_error_rate,credited,Forensic use had incompletely tested error rate; admitted with limits
+4474530,1,lack_of_source_code_or_black_box,rejected,Expert need not know proprietary algorithm
+4474530,1,novelty_of_technique,unclear,Limited independent review of forensic use noted
+4486116,1,novelty_of_technique,rejected,Relied on Wakefield Frye ruling
+4486116,1,lack_of_source_code_or_black_box,rejected,Secret code did not bar admission
+4524923,1,novelty_of_technique,credited,No prior NY Frye ruling; remitted for Frye hearing
+4531405,1,lack_of_source_code_or_black_box,rejected,Software withheld but assumptions transparent and testable
+4531405,1,novelty_of_technique,rejected,Familiar techniques
+4540400,1,known_or_potential_error_rate,rejected,No known false positives or negatives
+4542438,1,known_or_potential_error_rate,rejected,Programming faults never caused false inclusion
+4597639,1,known_or_potential_error_rate,unclear,Summary does not address error rate directly
+4606588,1,novelty_of_technique,rejected,Relied on Garcia finding FST not novel
+4675038,1,known_or_potential_error_rate,rejected,Error-rate testing cited
+4675038,1,lack_of_source_code_or_black_box,rejected,Source-code review not required
+4675038,1,vendor_or_developer_bias,rejected,Coauthorship and financial interest a credibility matter
+4675038,1,outside_validated_conditions,rejected,Studies did not show unreliability for this mixture; to weight
+4675038,1,pcast_or_nrc_reports,rejected,PCAST not in record; did not show unreliability
+4677022,1,known_or_potential_error_rate,unclear,No express error-rate finding; factors flexible
+4728644,1,novelty_of_technique,rejected,Relative newness alone did not warrant exclusion
+4740566,1,lack_of_source_code_or_black_box,credited,Limited outside access impeded review
+4740566,1,vendor_or_developer_bias,credited,Sole developer and sole user the same
+4740566,1,known_or_potential_error_rate,credited,Accuracy of likelihood calculations not reviewable
+4740566,1,novelty_of_technique,credited,Frye hearing required; error harmless
+4746608,1,known_or_potential_error_rate,credited,No validation studies; accuracy not established
+4746608,1,novelty_of_technique,credited,New untested device; Frye hearing required
+4767447,1,known_or_potential_error_rate,rejected,Validated false-positive rate 0.03%
+4773270,1,known_or_potential_error_rate,rejected,Each data point reported its uncertainty
+4773270,2,known_or_potential_error_rate,unclear,Challenge concerned delay; error rate not addressed
+4837151,1,known_or_potential_error_rate,credited,No quantified error rate; admitted on other indicia
+4837151,1,lack_of_source_code_or_black_box,rejected,Expert need not know algorithm
+4853794,1,outside_validated_conditions,credited,Five-contributor result exceeded validated limits; reported as inconclusive
+4858693,1,known_or_potential_error_rate,rejected,Lack of lab-specific validation not shown to compromise results
+4858869,1,novelty_of_technique,credited,ShotSpotter novel; Kelly/Frye hearing required
+4861540,1,known_or_potential_error_rate,rejected,Low false-inclusion rate
+4861540,1,vendor_or_developer_bias,rejected,Developer bias concerns overstated
+4866383,1,novelty_of_technique,credited,ShotSpotter novel; Kelly/Frye hearing required
+4890305,1,novelty_of_technique,credited,ShotSpotter novel; Kelly/Frye hearing required
+4996456,1,known_or_potential_error_rate,rejected,Accepted expert's claim of no error rate
+4997008,1,known_or_potential_error_rate,rejected,Accepted expert's claim of no error rate
+5145035,1,novelty_of_technique,rejected,No legitimate dispute so not novel
+5630712,1,novelty_of_technique,rejected,Not novel but generally accepted
+5793809,1,novelty_of_technique,rejected,Defense failed threshold showing of novelty
+6246372,1,vendor_or_developer_bias,credited,Sole developer and user; internal validation insufficient
+6246372,1,lack_of_source_code_or_black_box,credited,Source-code errors in Pickett given weight
+6314138,1,novelty_of_technique,rejected,FST not novel
+6316124,1,lack_of_source_code_or_black_box,credited,Black box defense experts cannot run
+6316124,1,novelty_of_technique,credited,Distinctive features not generally accepted
+6316124,1,outside_validated_conditions,unclear,Drop-in/drop-out rates from pristine mixtures; not framed as validation range
+6317648,1,novelty_of_technique,rejected,Held Frye hearing and found generally accepted
+6446085,1,lack_of_source_code_or_black_box,rejected,Proprietary code argument rejected on merits
+6446085,1,vendor_or_developer_bias,rejected,Crediting co-creator not an abuse of discretion
+6454977,1,novelty_of_technique,rejected,Refinement of accepted technique
+6462755,1,lack_of_source_code_or_black_box,rejected,Empirical record sufficed without code
+6462755,1,vendor_or_developer_bias,rejected,Perlin's study involvement considered and accepted
+6462755,1,pcast_or_nrc_reports,unclear,Code present; summary does not state how PCAST was used
+7336104,1,known_or_potential_error_rate,unclear,Undercounting studies cited; framed as validation range
+7336104,1,outside_validated_conditions,credited,Validated only to four contributors; excluded
+7854428,1,known_or_potential_error_rate,unclear,Summary does not address error rate directly
+7854428,1,lack_of_source_code_or_black_box,rejected,Inability to explain algorithm not a categorical bar
+7861202,1,known_or_potential_error_rate,rejected,Judicial notice of low error rates
+9399064,1,novelty_of_technique,rejected,Human review means not a novel scientific technique
+9399064,1,known_or_potential_error_rate,rejected,Fallibility disclosed so jurors could weigh it
+9438527,1,known_or_potential_error_rate,rejected,95% accuracy from internal testing
+9439231,1,known_or_potential_error_rate,rejected,External audit error rate under 0.5%
+9452183,1,novelty_of_technique,rejected,Human review means not a novel scientific technique
+9452183,1,known_or_potential_error_rate,rejected,90% accuracy disclosed dispels aura of certainty
+9458513,1,known_or_potential_error_rate,rejected,Low reported error
+9476554,1,known_or_potential_error_rate,credited,Error-rate showing inadequate
+9476554,1,lack_of_source_code_or_black_box,credited,Analyst could not explain proprietary algorithm
+9476554,1,novelty_of_technique,credited,Acceptance of inputs did not establish acceptance of FLH output
+9476554,1,pcast_or_nrc_reports,unclear,Code present; summary does not state how reports were used

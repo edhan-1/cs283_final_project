@@ -1,0 +1,53 @@
+cluster_id,item_no,new_code,note
+10012148,1,procedural_bar,Ineffective assistance and plain error; STRmix admissibility not decided
+10105367,1,hearing_or_expert_required,No express Rule 702 reliability finding; remanded
+10303120,1,operational_or_commercial_use,Carrier's operational incentive to keep network data accurate
+10312671,1,machine_output_not_hearsay_or_testimonial,LPR records not hearsay (no human declarant)
+10312671,1,lay_or_authentication_foundation,Officer explained records as lay witness
+10315415,1,unrelated_evidence_rule,Rule 404(b) and course-of-conduct
+10330424,1,procedural_bar,Waived by stipulation; plain error
+10353916,1,operational_or_commercial_use,Device developed for purposes outside litigation
+10381887,1,procedural_bar,Plain-error review; no trial objection
+10586703,1,unrelated_evidence_rule,Late disclosure remedy (continuance)
+10599961,1,machine_output_not_hearsay_or_testimonial,Report and recordings contain no statement by a person
+10599961,1,lay_or_authentication_foundation,Detective's testimony authenticated report under Evid.R. 901
+10628528,1,unrelated_evidence_rule,Mistrial motion over closing remark
+10648108,1,lay_or_authentication_foundation,User familiarity sufficient under Rule 901
+10654939,1,procedural_bar,Defense withdrew evidence; waived
+10680134,1,procedural_bar,Plain-error review; unpreserved claim
+10763134,1,procedural_bar,Untimely objection
+10815630,1,procedural_bar,Confrontation claim waived (no contemporaneous objection)
+10942270,1,procedural_bar,Invited error; ineffective assistance
+10983480,1,machine_output_not_hearsay_or_testimonial,Machine-generated attributions nontestimonial
+10988957,1,unrelated_evidence_rule,Expert phrasing of likelihood ratio; discovery
+11082527,1,machine_output_not_hearsay_or_testimonial,ShotSpotter data contains no human statement
+11082527,1,lay_or_authentication_foundation,Detective read report as lay witness
+2708745,1,unrelated_evidence_rule,Chain of custody of recordings
+4404741,1,procedural_bar,Appellate panel lacked jurisdiction over interlocutory exclusion
+4540400,1,unrelated_evidence_rule,Rule 403 and contamination to weight
+4542438,2,unrelated_evidence_rule,Rule 404(b) other-acts analysis
+4597639,1,operational_or_commercial_use,Acceptance in commerce and computer science
+4648670,1,machine_output_not_hearsay_or_testimonial,Source code is not a declarant
+4661895,1,machine_output_not_hearsay_or_testimonial,Raw machine-generated data nontestimonial
+4690682,1,lay_or_authentication_foundation,User experience sufficient foundation under Evid.R. 901
+4728644,1,unrelated_evidence_rule,Rule 403 balancing
+4730939,1,unrelated_evidence_rule,Scope of redirect examination
+4801919,1,procedural_bar,Plain error; reliability left unresolved
+4804424,1,hearing_or_expert_required,NIBIN interpretation required expert testimony (harmless)
+4853794,1,unrelated_evidence_rule,Evidence Code 352 confusion analysis
+4886500,1,machine_output_not_hearsay_or_testimonial,No human declarant; nontestimonial
+4891585,1,unrelated_evidence_rule,Mistrial over reference implying prior incarceration
+4891586,1,unrelated_evidence_rule,Mistrial over reference implying prior incarceration
+4892382,1,hearing_or_expert_required,Frye hearing required before admitting FST
+4895718,1,lay_or_authentication_foundation,Within lay comprehension; self-authenticating records
+4996456,1,operational_or_commercial_use,Successful field use treated as testing
+4997008,1,operational_or_commercial_use,Successful field use treated as testing
+5145035,1,other,Pennsylvania two-step novelty threshold
+5287966,1,hearing_or_expert_required,Frye hearing required before admitting FST
+5306988,1,statutory_admissibility,Tennessee statute admits DNA analysis without reliability showing
+6460780,1,procedural_bar,Issue not raised below (RAP 2.5)
+7861202,1,other,Judicial notice of prior reliability findings
+9441748,1,machine_output_not_hearsay_or_testimonial,Nontestimonial under primary-purpose test
+9486746,1,lay_or_authentication_foundation,ALPR reports explained as lay testimony under Rule 701
+9486746,2,lay_or_authentication_foundation,ALPR reports explained as lay testimony under Rule 701
+9506732,1,unrelated_evidence_rule,Timeliness of expert report
