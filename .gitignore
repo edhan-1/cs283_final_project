@@ -1,0 +1,13 @@
+.env
+/Paper/
+/cs283_final_project/
+/data/*
+!/data/releases/
+/data/releases/*
+!/data/releases/2026-12-03/
+/data/releases/2026-12-03/*
+!/data/releases/2026-12-03/README.md
+!/data/releases/2026-12-03/manifest.json
+!/data/releases/2026-12-03/algorithmic-evidence-corpus-2026-12-03-public.zip
+.venv/
+__pycache__/

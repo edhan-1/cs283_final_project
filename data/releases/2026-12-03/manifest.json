@@ -1,0 +1,80 @@
+{
+  "release": "2026-12-03",
+  "cutoff": {
+    "opinion_search_completed": "2026-11-30",
+    "supplemental_review_frozen": "2026-12-03",
+    "configured_filing_range": [
+      "2010-01-01",
+      "2026-12-31"
+    ]
+  },
+  "totals": {
+    "candidates": 1477,
+    "coded_clusters": 1282,
+    "keyword_skips": 195,
+    "total_evidence_items": 726,
+    "verified_quotes": 1948,
+    "in_scope_clusters": 277,
+    "unique_coded_rulings": 1204,
+    "unique_in_scope_rulings": 258,
+    "in_scope_evidence_items": 299,
+    "eligible_evidence_items": 270,
+    "eligible_challenge_status": {
+      "unclear": 85,
+      "yes": 181,
+      "no": 4
+    },
+    "duplicate_scope_mismatches": [],
+    "reviewer_rows": 1282,
+    "by_court_level": {
+      "trial": {
+        "rulings": 26,
+        "eligible_items": 26
+      },
+      "intermediate_appellate": {
+        "rulings": 204,
+        "eligible_items": 216
+      },
+      "court_of_last_resort": {
+        "rulings": 28,
+        "eligible_items": 28
+      }
+    },
+    "by_source_collection": {
+      "courtlistener_opinion_search": {
+        "records": 1462,
+        "in_scope_rulings": 245,
+        "eligible_items": 257
+      },
+      "supplemental_trial_review": {
+        "records": 15,
+        "in_scope_rulings": 13,
+        "eligible_items": 13
+      }
+    }
+  },
+  "verification": {
+    "schema_and_quotes": "passed",
+    "dashboard_browser_checks": "passed"
+  },
+  "sha256": {
+    "README.md": "547b6af5ea39e6d7c476c1a78220b20dbe38a188212a6559ed3bf41ee673b776",
+    "analysis/challenge_coverage.csv": "8456236a57e3fd97e4fc1190fd9a4d74a745491f8289e302f51159e004ffac09",
+    "analysis/codebook.csv": "ab9921f1525d845739cdba11dee61bdf0398fe03a256a8da608acb05ce949591",
+    "analysis/dataset.jsonl": "f379f0a910274ec57f514b16553ae79b09e8ecce21ff731118e8bee8cb342142",
+    "analysis/evidence_items.csv": "1622eb8c83edb95c2d594485d4680c23fb2151cfeb79b4449d80c6b6feeeffa2",
+    "analysis/not_coded.csv": "a125bd5955d1475e6fde031f13ffbdf3a76f4dacf0ca399ac67913a05157fb95",
+    "analysis/rulings.csv": "054de50b55edcef740dafea8c22e2d5d87b43e5a3b0a35a978d3813e8ce4914e",
+    "audit/alternate_source_followup.csv": "70f533b29db2919aca8089a530462281e652673b71c7274354695cef1e9eeea7",
+    "audit/corrections.json": "99837d671ddc4d6328d2aa472830e513cfdcc3e77c2234812d4f2a86fd237da3",
+    "audit/duplicate_decisions.csv": "f35b282f123d746517295e8e01f3dd4410a2407432f5cf20622400c0969ed437",
+    "audit/evidence_challenge_sources.csv": "4cd2af3871af2664c7d3c04f8ecbc2a4fb21b4231e40664dc370c83128ce1c41",
+    "audit/evidence_item_scope.csv": "a6aec489b9ce440c207f3b013225aca8629a1fc89847649ca82d1d951b20b1d1",
+    "audit/export_verification.json": "5905fa86ba4caea872f72ea5ea50089cacc228ba8e776901b9fb9ac74f13d7b2",
+    "audit/opinion_search_state.json": "d19bb94ada8b38902d1b3edd0c52137054184a4270ac18634f50d5ee9f650394",
+    "audit/separate_decisions.csv": "c153b991507414666e85fdd8bafe8585e35459398c9daa4eb067485a4fa65d7e",
+    "audit/supplemental_sources.csv": "09c59a733a4e240444c7a4137ec4fa364f78fa9975aa2fcace3308506790f908",
+    "dashboard/index.html": "1c46a0691ed071e934a47d95c972dcc278403f0fdad3b0a32974ac1ff8c67ff9"
+  },
+  "edition": "public"
+}
