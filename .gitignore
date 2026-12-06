@@ -2,6 +2,9 @@
 /Paper/
 /cs283_final_project/
 /data/*
+!/data/annotations/
+/data/annotations/*
+!/data/annotations/reliability_arguments.csv
 !/data/releases/
 /data/releases/*
 !/data/releases/2026-12-03/

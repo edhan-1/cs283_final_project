@@ -25,3 +25,13 @@ Use the scope definition and structured schema in [schema.py](src/schema.py). Ch
 - Alternative holdings: code the merits holding if the court reached it, and list the alternatives in reviewer_flags.
 
 Coding principles: code only what the decision itself says. Prefer '' / [] / 'unclear' over guessing. Keep out-of-scope decisions and label them, never skip them. Explain borderline scope calls in scope_reasoning, and anything a human should check in reviewer_flags. Code one evidence item per distinct software system.
+
+## Reliability arguments
+
+The [reliability review protocol](configs/reliability_review.md) defines two separate argument types. General acceptance asks whether the relevant scientific or technical community accepts the method. Testing and validation asks whether empirical results establish reliable performance. The validation target records whether the evidence concerns the method generally, its application under case-specific conditions, or both.
+
+The review uses the evidence-item key `(cluster_id, item_no)` and retains both the trial/appellate stage and the original court level. Each factor has a proponent presentation code and a separate court treatment code. Source passages support each definite code, and notes explain unresolved attribution or treatment. The source URL identifies the decision being coded. Trial court and docket identify the underlying proceeding where the decision supplies them. The prosecution ID links rulings and items known to come from the same prosecution in the reviewed sample.
+
+The descriptive tables include all 270 eligible items and show challenge coverage and disposition by admissibility standard and court stage. The argument review covers the 181 items with a documented challenge. Compare each argument within those strata and track unresolved party attribution and court treatment separately. Within the expanded review, `validation_role` records when a court expressly used empirical validation to support general acceptance, as a direct indication of reliability, or both. For the initial 54 Daubert items, the validation-role detail was outside the coding protocol.
+
+The paired comparison focuses on federal Daubert and equivalent state standards. An item qualifies when both proponent arguments are documented and the deciding court either credits or rejects each on the merits. Report trial and appellate items separately. The pooled Daubert comparison uses the earliest qualifying pair per prosecution, ordered by ruling date, cluster ID, and item number. The analysis reports the two directions of discordance separately. The `frye` stratum includes general-acceptance equivalents such as California’s Kelly test and has its own descriptive results.
