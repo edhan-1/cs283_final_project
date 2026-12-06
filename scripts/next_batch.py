@@ -10,18 +10,18 @@ Handled automatically (no reading needed):
   - no technology term        -> recorded as skipped_no_term
   - duplicate of a coded one  -> the canonical decision's coding is copied, flagged
 Held back for triage (not queued):
-  - documents over --max-chars (default 400k): run `python triage.py <id>` first
+  - documents over --max-chars (default 400k): run `python -m scripts.triage <id>` first
 
-  python next_batch.py 5        # queue 5
-  python next_batch.py --list   # show what's pending without writing
+  python -m scripts.next_batch 5        # queue 5
+  python -m scripts.next_batch --list   # show what's pending without writing
 """
 import argparse
 import datetime as dt
 
-from common import DATA, EXTRACTIONS_DIR, OPINIONS_DIR, core_hits, read_json, write_json
-from dedupe import duplicate_map
-from opinion_input import build_user_message
-from schema import PROMPT_VERSION
+from src.common import DATA, EXTRACTIONS_DIR, OPINIONS_DIR, core_hits, read_json, write_json
+from src.dedupe import duplicate_map
+from src.opinion_input import build_user_message
+from src.schema import PROMPT_VERSION
 
 TO_CODE = DATA / "to_code"
 
@@ -85,7 +85,7 @@ pending.sort(key=lambda x: (-x[0], -x[1], x[2]))
 print(f"{len(pending)} decisions awaiting coding; {skipped} auto-recorded (no text / no tech term); "
       f"{copied} duplicates copied, {deferred} waiting on their canonical; {len(held)} held for triage (> {args.max_chars:,} chars).")
 for ch, pr, n, cid, rec in held:
-    print(f"  HOLD {cid:>10}  ~{n//4:>7} tokens  {rec['meta'].get('caseName', '')[:55]}  -> python triage.py {cid}")
+    print(f"  HOLD {cid:>10}  ~{n//4:>7} tokens  {rec['meta'].get('caseName', '')[:55]}  -> python -m scripts.triage {cid}")
 
 batch = pending[: args.n]
 TO_CODE.mkdir(parents=True, exist_ok=True)

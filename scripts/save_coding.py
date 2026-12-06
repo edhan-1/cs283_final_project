@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """In-session coding, step B: validate a coding JSON and save it as an extraction.
 
-  python save_coding.py <cluster_id> <coding.json>
-  python save_coding.py --template > data/coding_template.json   # blank skeleton
+  python -m scripts.save_coding <cluster_id> <coding.json>
+  python -m scripts.save_coding --template > data/coding_template.json   # blank skeleton
 
 Checks the JSON against schema.py (fields, types, allowed values) and checks
 that every key_quote appears verbatim in the opinion text. Nothing is saved if
@@ -13,8 +13,8 @@ import datetime as dt
 import json
 import sys
 
-from common import DATA, EXTRACTIONS_DIR, OPINIONS_DIR, norm_ws, read_json, write_json
-from schema import PROMPT_VERSION, blank_template, validate
+from src.common import DATA, EXTRACTIONS_DIR, OPINIONS_DIR, norm_ws, read_json, write_json
+from src.schema import PROMPT_VERSION, blank_template, validate
 
 ap = argparse.ArgumentParser()
 ap.add_argument("cluster_id", nargs="?")

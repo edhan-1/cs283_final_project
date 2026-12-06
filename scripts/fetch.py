@@ -10,9 +10,9 @@ Costs 1 CourtListener request per opinion. By default only the main opinion
 dissents.
 
 Examples:
-  python fetch.py --list                 # preview the queue, spend nothing
-  python fetch.py --limit 40             # fetch the top 40
-  python fetch.py --min-priority 6       # only high-priority candidates
+  python -m scripts.fetch --list                 # preview the queue, spend nothing
+  python -m scripts.fetch --limit 40             # fetch the top 40
+  python -m scripts.fetch --min-priority 6       # only high-priority candidates
 """
 from __future__ import annotations
 
@@ -20,10 +20,10 @@ import argparse
 import re
 import time
 
-from common import (CANDIDATES_FILE, EXTRACTIONS_DIR, OPINIONS_DIR,
+from src.common import (CANDIDATES_FILE, EXTRACTIONS_DIR, OPINIONS_DIR,
                     BudgetExhausted, CourtListener, best_text, core_groups,
                     opinion_kind, read_json, write_json)
-from queries import QUERY_GROUPS
+from src.queries import QUERY_GROUPS
 
 OPINION_FIELDS = ",".join([
     "id", "type", "author_str", "per_curiam", "joined_by_str", "download_url",
@@ -119,7 +119,7 @@ def main():
 
     cands = read_json(CANDIDATES_FILE, {})
     if not cands:
-        raise SystemExit("No candidates yet. Run search.py first.")
+        raise SystemExit("No candidates yet. Run python -m scripts.search first.")
     q = queue(cands, args.all_opinions, args.min_priority)
     n_req = sum(len(t) for _, t in q)
     print(f"Queue: {len(q)} decisions, {n_req} opinion requests needed.")
@@ -161,10 +161,10 @@ def main():
                 })
             if sum(len(op["text"] or "") for op in rec["opinions"]) < 200:
                 # Empty record: the cluster often holds an older opinion record with text.
-                from fallback import try_cluster
+                from scripts.fallback import try_cluster
                 if not try_cluster(cl, rec):
                     rec["no_text_checked"] = time.time()
-                    print(f"  [no text] {c['cluster_id']}: run fallback.py for other sources", flush=True)
+                    print(f"  [no text] {c['cluster_id']}: run python -m scripts.fallback for other sources", flush=True)
             full = "\n\n".join(op["text"] for op in rec["opinions"])
             rec["n_chars"] = len(full)
             rec["keyword_hits"] = keyword_hits(full)

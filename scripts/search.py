@@ -6,20 +6,20 @@ is cached, and candidates are merged into data/candidates.json keyed by
 cluster_id (one cluster = one decision; it can hold several opinions).
 
 Examples:
-  python search.py --dry-run                 # show queries, spend nothing
-  python search.py --counts-only             # 1 request per query: hit counts
-  python search.py --groups pgs,cybercheck   # run selected groups
-  python search.py --max-pages 5             # cap pages per query this run
+  python -m scripts.search --dry-run                 # show queries, spend nothing
+  python -m scripts.search --counts-only             # 1 request per query: hit counts
+  python -m scripts.search --groups pgs,cybercheck   # run selected groups
+  python -m scripts.search --max-pages 5             # cap pages per query this run
 """
 from __future__ import annotations
 
 import argparse
 import re
 
-from common import (CANDIDATES_FILE, DATE_END, DATE_START, SEARCH_STATE_FILE,
+from src.common import (CANDIDATES_FILE, DATE_END, DATE_START, SEARCH_STATE_FILE,
                     SITE_BASE, BudgetExhausted, CourtListener, read_json,
                     write_json)
-from queries import QUERY_GROUPS, build_queries
+from src.queries import QUERY_GROUPS, build_queries
 
 # Captions that suggest a criminal prosecution (used for fetch priority only).
 CRIMINAL_CAPTION = re.compile(

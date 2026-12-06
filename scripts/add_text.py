@@ -7,12 +7,12 @@ it came from. The decision then returns to the coding queue automatically.
 Costs no API requests if the decision is already downloaded or listed in
 candidates.json.
 
-  python add_text.py 4861540 ~/Downloads/gissantaner.pdf --source "https://www.opn.ca6.uscourts.gov/..."
+  python -m scripts.add_text 4861540 ~/Downloads/gissantaner.pdf --source "https://www.opn.ca6.uscourts.gov/..."
 """
 import argparse
 from pathlib import Path
 
-from common import CANDIDATES_FILE, OPINIONS_DIR, document_to_text, read_json, set_opinion_text, write_json
+from src.common import CANDIDATES_FILE, OPINIONS_DIR, document_to_text, read_json, set_opinion_text, write_json
 
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument("cluster_id")
@@ -39,4 +39,4 @@ oid = empty["id"] if empty else f"manual-{len(rec['opinions']) + 1}"
 set_opinion_text(rec, oid, text, "manual", recovered_from=args.source, manual_file=f.name)
 write_json(path, rec)
 print(f"Stored {len(text):,} chars for {args.cluster_id} ({rec['meta'].get('caseName')}). "
-      f"Keyword hits: {rec['keyword_hits']['counts'] or 'NONE'}. Run next_batch.py to queue it.")
+      f"Keyword hits: {rec['keyword_hits']['counts'] or 'NONE'}. Run python -m scripts.next_batch to queue it.")

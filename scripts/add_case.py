@@ -4,11 +4,11 @@
 Find the id in the opinion URL: courtlistener.com/opinion/<cluster_id>/<slug>/
 Costs 2 requests per case (cluster + docket). The cases get top fetch priority.
 
-  python add_case.py 4567890 1234567
+  python -m scripts.add_case 4567890 1234567
 """
 import sys
 
-from common import CANDIDATES_FILE, SITE_BASE, CourtListener, read_json, write_json
+from src.common import CANDIDATES_FILE, SITE_BASE, CourtListener, read_json, write_json
 
 ids = sys.argv[1:]
 if not ids:
@@ -33,4 +33,4 @@ for cid in ids:
     }
     print(f"Added {c['id']}: {c.get('case_name')} ({d.get('court_id')}, {c.get('date_filed')}), {len(ops)} opinion(s)")
 write_json(CANDIDATES_FILE, cands)
-print("Now run: python fetch.py --min-priority 99   (use --all-opinions if types are unknown)")
+print("Now run: python -m scripts.fetch --min-priority 99   (use --all-opinions if types are unknown)")

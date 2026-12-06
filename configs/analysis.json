@@ -1,0 +1,25 @@
+{
+  "archive": "data/releases/2026-12-03/algorithmic-evidence-corpus-2026-12-03-public.zip",
+  "court_levels": ["trial", "intermediate_appellate", "court_of_last_resort"],
+  "outcome_groups": {
+    "Admission decisions": [
+      "admitted_after_challenge",
+      "admitted_with_limitations",
+      "admitted_unchallenged",
+      "admission_affirmed_on_appeal"
+    ],
+    "Exclusion decisions": [
+      "excluded",
+      "excluded_in_part",
+      "exclusion_affirmed_on_appeal",
+      "exclusion_reversed_on_appeal"
+    ],
+    "Admission errors": ["admission_error_harmless", "admission_error_reversible"],
+    "Procedural outcomes": [
+      "remanded_for_admissibility_hearing",
+      "issue_waived_or_unpreserved",
+      "not_reached"
+    ],
+    "Unclear": ["unclear"]
+  }
+}

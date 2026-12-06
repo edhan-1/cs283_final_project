@@ -1,0 +1,41 @@
+{
+  "release": "2026-12-03",
+  "candidates": 1477,
+  "coded_clusters": 1282,
+  "keyword_skips": 195,
+  "total_evidence_items": 726,
+  "verified_quotes": 1948,
+  "unique_in_scope_rulings": 258,
+  "eligible_evidence_items": 270,
+  "eligible_challenge_status": {
+    "unclear": 85,
+    "yes": 181,
+    "no": 4
+  },
+  "by_court_level": {
+    "trial": {
+      "rulings": 26,
+      "eligible_items": 26
+    },
+    "intermediate_appellate": {
+      "rulings": 204,
+      "eligible_items": 216
+    },
+    "court_of_last_resort": {
+      "rulings": 28,
+      "eligible_items": 28
+    }
+  },
+  "by_source_collection": {
+    "courtlistener_opinion_search": {
+      "records": 1462,
+      "in_scope_rulings": 245,
+      "eligible_items": 257
+    },
+    "supplemental_trial_review": {
+      "records": 15,
+      "in_scope_rulings": 13,
+      "eligible_items": 13
+    }
+  }
+}

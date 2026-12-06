@@ -10,21 +10,10 @@ from pathlib import Path
 import sys
 from zipfile import BadZipFile, ZipFile
 
-from analysis_tables import challenge_coverage
+from src.analysis_tables import challenge_coverage
 
 ROOT = Path(__file__).resolve().parents[1]
-ARCHIVE = ROOT / "data/releases/2026-12-03/algorithmic-evidence-corpus-2026-12-03-public.zip"
-COURT_LEVELS = ("trial", "intermediate_appellate", "court_of_last_resort")
-OUTCOME_GROUPS = {
-    "Admission decisions": ("admitted_after_challenge", "admitted_with_limitations",
-                            "admitted_unchallenged", "admission_affirmed_on_appeal"),
-    "Exclusion decisions": ("excluded", "excluded_in_part", "exclusion_affirmed_on_appeal",
-                             "exclusion_reversed_on_appeal"),
-    "Admission errors": ("admission_error_harmless", "admission_error_reversible"),
-    "Procedural outcomes": ("remanded_for_admissibility_hearing", "issue_waived_or_unpreserved",
-                             "not_reached"),
-    "Unclear": ("unclear",),
-}
+CONFIG = ROOT / "configs/analysis.json"
 
 
 def load_archive(path):
@@ -64,7 +53,7 @@ def select_analysis(tables):
     return main, items
 
 
-def summarize(tables, rulings, items):
+def summarize(tables, rulings, items, court_levels):
     """Compute the study denominators from the underlying records."""
     coded = tables["rulings"]
     skipped = tables["not_coded"]
@@ -82,7 +71,7 @@ def summarize(tables, rulings, items):
         "by_court_level": {
             level: {"rulings": sum(row["court_level"] == level for row in rulings),
                     "eligible_items": sum(row["court_level"] == level for row in items)}
-            for level in COURT_LEVELS
+            for level in court_levels
         },
         "by_source_collection": {
             name: {"records": count,
@@ -105,16 +94,16 @@ def group_counts(records, dimensions):
 
 def write_csv(path, rows, fields):
     with path.open("w", newline="", encoding="utf-8") as stream:
-        writer = csv.DictWriter(stream, fieldnames=fields)
+        writer = csv.DictWriter(stream, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 
 
-def reproduce(archive_path, output):
+def reproduce(archive_path, output, config):
     """Verify the input, recompute results, and write tables for the paper."""
     manifest, tables = load_archive(archive_path)
     rulings, items = select_analysis(tables)
-    summary = summarize(tables, rulings, items)
+    summary = summarize(tables, rulings, items, config["court_levels"])
     for key, computed in summary.items():
         if computed != manifest["totals"][key]:
             raise ValueError(f"Recomputed total differs from the release manifest: {key}")
@@ -126,7 +115,7 @@ def reproduce(archive_path, output):
         dict(row, year=row["dateFiled"][:4])
         for row in rulings
     ]
-    grouped = {label: group for group, labels in OUTCOME_GROUPS.items() for label in labels}
+    grouped = {label: group for group, labels in config["outcome_groups"].items() for label in labels}
     item_counts = group_counts([dict(row, outcome_group=grouped[row["outcome"]]) for row in items],
                                ("technology_group", "technology_category", "software_product", "outcome",
                                 "outcome_group", "admissibility_standard", "challenge_raised", "court_level"))
@@ -149,12 +138,13 @@ def reproduce(archive_path, output):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--archive", type=Path, default=ARCHIVE, help="Public corpus ZIP")
+    parser.add_argument("--archive", type=Path, help="Public corpus ZIP (defaults to configs/analysis.json)")
     parser.add_argument("--output-dir", type=Path, default=ROOT / "results/reproduced",
                         help="Directory for the summary and CSV tables")
     args = parser.parse_args()
     try:
-        reproduce(args.archive, args.output_dir)
+        config = json.loads(CONFIG.read_text(encoding="utf-8"))
+        reproduce(args.archive or ROOT / config["archive"], args.output_dir, config)
     except (OSError, BadZipFile, KeyError, ValueError) as error:
         parser.exit(1, f"Unable to reproduce the results: {error}\n")
 

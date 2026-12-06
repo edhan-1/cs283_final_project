@@ -15,23 +15,23 @@ first that yields text:
                                                   if someone has bought it into RECAP
 
 If nothing works it prints where to get the text by hand; then run
-  python add_text.py <cluster_id> <file.pdf|.html|.txt> --source "<url>"
+  python -m scripts.add_text <cluster_id> <file.pdf|.html|.txt> --source "<url>"
 
 Recovered decisions return to the coding queue automatically (next_batch.py).
 
-  python fallback.py --list              # decisions with no text (free)
-  python fallback.py                     # try steps 1-3 for all of them
-  python fallback.py 4861540 --recap     # one decision, including RECAP
+  python -m scripts.fallback --list              # decisions with no text (free)
+  python -m scripts.fallback                     # try steps 1-3 for all of them
+  python -m scripts.fallback 4861540 --recap     # one decision, including RECAP
 """
 from __future__ import annotations
 
 import argparse
 import time
 
-from common import (OPINIONS_DIR, STORAGE_BASE, BudgetExhausted, CourtListener,
+from src.common import (OPINIONS_DIR, STORAGE_BASE, BudgetExhausted, CourtListener,
                     best_text, document_to_text, download_public, read_json,
                     set_opinion_text, write_json)
-from fetch import OPINION_FIELDS
+from scripts.fetch import OPINION_FIELDS
 
 MIN_CHARS = 1000
 
@@ -121,7 +121,7 @@ def manual_hint(rec) -> None:
           f"{m.get('dateFiled')}, No. {m.get('docketNumber')}{', ' + cites if cites else ''}).\n"
           f"    Sources: the court's own opinions page; the CourtListener page {m.get('url')} "
           f"(sometimes shows a PDF link); Google Scholar; govinfo.gov (federal courts).\n"
-          f"    Then: python add_text.py {m.get('cluster_id')} <file> --source \"<where you got it>\"")
+          f"    Then: python -m scripts.add_text {m.get('cluster_id')} <file> --source \"<where you got it>\"")
 
 
 def complete(cl, cid: str) -> int:
@@ -141,7 +141,7 @@ def complete(cl, cid: str) -> int:
         body = cl.get(f"opinions/{oid}/", {"fields": OPINION_FIELDS})
         text, src = best_text(body)
         if len(text) >= 200:
-            from common import opinion_kind
+            from src.common import opinion_kind
             set_opinion_text(rec, oid, text, src, type=body.get("type"),
                              kind=opinion_kind(body.get("type")), author_str=body.get("author_str"),
                              local_path=body.get("local_path"), extracted_by_ocr=body.get("extracted_by_ocr"))
@@ -163,7 +163,7 @@ def main():
     args = ap.parse_args()
 
     if args.complete:
-        from common import EXTRACTIONS_DIR, core_hits
+        from src.common import EXTRACTIONS_DIR, core_hits
         ids = args.cluster_ids or sorted(p.stem for p in OPINIONS_DIR.glob("*.json")
                                          if core_hits(read_json(p, {})) and not read_json(p, {}).get("cluster_checked"))
         cl = CourtListener()

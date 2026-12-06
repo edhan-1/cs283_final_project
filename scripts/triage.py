@@ -13,10 +13,10 @@ report to data/triage/<id>.md with:
     text file, and whether admissibility vocabulary appears nearby
   - a heading map (Roman-numeral / lettered / all-caps headings) with line numbers
 
-  python triage.py 10619795                # report to data/triage/10619795.md
-  python triage.py 10619795 --window 400   # wider context around each hit
-  python triage.py --all-held              # triage everything next_batch.py holds back
-  python triage.py --summary               # noise screen for every queued, uncoded file
+  python -m scripts.triage 10619795                # report to data/triage/10619795.md
+  python -m scripts.triage 10619795 --window 400   # wider context around each hit
+  python -m scripts.triage --all-held              # triage everything next_batch.py holds back
+  python -m scripts.triage --summary               # noise screen for every queued, uncoded file
 """
 from __future__ import annotations
 
@@ -24,9 +24,9 @@ import argparse
 import bisect
 import re
 
-from common import DATA, EXTRACTIONS_DIR, OPINIONS_DIR, read_json
-from opinion_input import build_user_message
-from fetch import TECH_REGEX
+from src.common import DATA, EXTRACTIONS_DIR, OPINIONS_DIR, read_json
+from src.opinion_input import build_user_message
+from scripts.fetch import TECH_REGEX
 
 TO_CODE = DATA / "to_code"
 TRIAGE = DATA / "triage"

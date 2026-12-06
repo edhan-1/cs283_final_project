@@ -1,6 +1,6 @@
 # Annotation protocol
 
-Use the scope definition and structured schema in [schema.py](schema.py). Check each substantive ruling against the full available decision text. Retain exclusions and flag cases requiring additional source review.
+Use the scope definition and structured schema in [schema.py](src/schema.py). Check each substantive ruling against the full available decision text. Retain exclusions and flag cases requiring additional source review.
 
 ## Coding conventions
 

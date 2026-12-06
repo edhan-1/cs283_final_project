@@ -3,7 +3,7 @@
 The JSON schema defines structured annotations. Field descriptions guide the reader when
 coding, and export.py writes them to codebook.csv.
 
-Bump PROMPT_VERSION whenever the schema or prompt changes; extract.py records
+Bump PROMPT_VERSION whenever the schema or prompt changes; the save command records
 it on every row so you can re-run stale extractions selectively.
 """
 from __future__ import annotations

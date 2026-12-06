@@ -1,0 +1,119 @@
+group_by,label,count
+technology_group,automated_license_plate_recognition,37
+technology_group,ballistic_imaging_3d,7
+technology_group,cell_site_location_modeling,34
+technology_group,cybercheck,2
+technology_group,dna,130
+technology_group,facial_recognition,6
+technology_group,gunshot_detection,29
+technology_group,other_algorithmic,15
+technology_group,other_biometric_recognition,10
+technology_category,automated_license_plate_recognition,37
+technology_category,ballistic_imaging_3d,7
+technology_category,cell_site_location_modeling,34
+technology_category,cybercheck,2
+technology_category,dna_database_matching,2
+technology_category,facial_recognition,6
+technology_category,gunshot_detection,29
+technology_category,other_algorithmic,15
+technology_category,other_biometric_recognition,10
+technology_category,other_dna_analysis,2
+technology_category,probabilistic_genotyping,126
+software_product,AFIS,1
+software_product,Automated Fingerprint Identification System (AFIS),1
+software_product,BULLETTRAX with Matchpoint,1
+software_product,Bullet,1
+software_product,BulletProof,1
+software_product,CODIS,1
+software_product,CellHawk,4
+software_product,Cellhawk,1
+software_product,Combined DNA Index System (CODIS),1
+software_product,Cybercheck,1
+software_product,ESPA,1
+software_product,Enterprise Sensor Processing and Analytics (ESPA),1
+software_product,FLOCK,2
+software_product,FST,1
+software_product,Fitbit Flex,1
+software_product,Fitbit One,1
+software_product,Flock,5
+software_product,Flock Safety System,1
+software_product,Flock camera system,1
+software_product,Flock license plate reader system,1
+software_product,Flock system (automated license plate reader),1
+software_product,Forensic Statistical Tool,1
+software_product,Forensic Statistical Tool (FST),18
+software_product,Forensic Statistical Tool (FST) (versions 2.0 and 2.5 referenced),1
+software_product,"Frequent Location History (FLH), iOS 8.1",1
+software_product,Genetic Analyzer (3100 series),1
+software_product,Gladiator Autonomous Receiver (GAR) drive test,1
+software_product,Gladiator autonomous receiver,1
+software_product,Google Location History,1
+software_product,Google Location Services,1
+software_product,IBDGem (with '1d mode' added after publication),1
+software_product,Integrated Ballistic Identification System (IBIS),1
+software_product,NIBIN,2
+software_product,National Integrated Ballistic Identification Network (NIBIN),1
+software_product,National Integrated Ballistic Information Network (NIBIN),1
+software_product,National Integrated Ballistics Information Network (NIBIN),1
+software_product,Network Element Location Service (NELOS),1
+software_product,Reactor,1
+software_product,Real Time Tool (RTT),1
+software_product,Reveal,1
+software_product,Roundup Torrential Downpour,1
+software_product,STR-mix,1
+software_product,STRMix,3
+software_product,STRmix,41
+software_product,STRmix Version 2.4.05,1
+software_product,STRmix™,2
+software_product,STRmix™ version 2.3.07,1
+software_product,Shot Spotter,2
+software_product,Shot-Spotter,1
+software_product,ShotSpotter,23
+software_product,Shotspotter,2
+software_product,Shotspotters,1
+software_product,TRAX,1
+software_product,Telemate,1
+software_product,Torrential Downpour,1
+software_product,TraX,2
+software_product,True Allele,3
+software_product,TrueAllele,30
+software_product,TrueAllele Casework,3
+software_product,TrueAllele Casework System,3
+software_product,Unspecified,72
+software_product,ZetX,2
+software_product,ZetX TRAX,1
+software_product,eDNA Bullet,1
+software_product,forensic statistical tool,2
+software_product,forensic statistical tool (FST),3
+outcome,admission_affirmed_on_appeal,103
+outcome,admission_error_harmless,21
+outcome,admission_error_reversible,9
+outcome,admitted_after_challenge,17
+outcome,admitted_unchallenged,4
+outcome,admitted_with_limitations,2
+outcome,excluded,5
+outcome,excluded_in_part,1
+outcome,exclusion_affirmed_on_appeal,1
+outcome,exclusion_reversed_on_appeal,1
+outcome,issue_waived_or_unpreserved,11
+outcome,not_reached,8
+outcome,remanded_for_admissibility_hearing,4
+outcome,unclear,83
+outcome_group,Admission decisions,126
+outcome_group,Admission errors,30
+outcome_group,Exclusion decisions,8
+outcome_group,Procedural outcomes,23
+outcome_group,Unclear,83
+admissibility_standard,daubert_fre_702,25
+admissibility_standard,frye,49
+admissibility_standard,frye_plus_or_hybrid,3
+admissibility_standard,none_applied,139
+admissibility_standard,other_state_test,24
+admissibility_standard,state_daubert_equivalent,29
+admissibility_standard,unclear,1
+challenge_raised,no,4
+challenge_raised,unclear,85
+challenge_raised,yes,181
+court_level,court_of_last_resort,28
+court_level,intermediate_appellate,216
+court_level,trial,26

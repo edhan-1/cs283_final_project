@@ -3,7 +3,7 @@
 import collections
 import os
 
-from common import (CANDIDATES_FILE, EXTRACTIONS_DIR, OPINIONS_DIR, REQUEST_LOG_FILE,
+from src.common import (CANDIDATES_FILE, EXTRACTIONS_DIR, OPINIONS_DIR, REQUEST_LOG_FILE,
                     SEARCH_STATE_FILE, MAX_PER_DAY, MAX_PER_HOUR, read_json)
 import time
 

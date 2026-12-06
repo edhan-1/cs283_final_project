@@ -14,7 +14,7 @@ from urllib.parse import urlencode
 
 import requests
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 CACHE = DATA / "cache"
 OPINIONS_DIR = DATA / "opinions"
@@ -264,7 +264,7 @@ def opinion_kind(type_str: str) -> str:
 
 
 def core_groups() -> set[str]:
-    from queries import QUERY_GROUPS
+    from src.queries import QUERY_GROUPS
     return {g for g, v in QUERY_GROUPS.items() if v["tier"] == "core"}
 
 
@@ -303,7 +303,7 @@ def download_public(url: str, timeout: int = 60) -> tuple[bytes, str]:
 
 def set_opinion_text(rec: dict, opinion_id, text: str, source: str, **extra) -> None:
     """Put recovered text into a fetched-opinion record and refresh its keyword hits."""
-    from fetch import keyword_hits
+    from scripts.fetch import keyword_hits
     op = next((o for o in rec["opinions"] if str(o.get("id")) == str(opinion_id)), None)
     if op is None:
         op = {"id": opinion_id, "type": extra.pop("type", "unknown"), "kind": "main",

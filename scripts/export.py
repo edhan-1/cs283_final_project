@@ -15,8 +15,8 @@ Duplicates (one opinion filed under several clusters) keep their rows, flagged
 with is_duplicate=true and a shared canonical_cluster_id: filter on
 is_duplicate=false before counting.
 
-  python export.py                 # all coded decisions
-  python export.py --in-scope-only # restrict rulings/evidence files to in_scope=true
+  python -m scripts.export                 # all coded decisions
+  python -m scripts.export --in-scope-only # restrict rulings/evidence files to in_scope=true
 """
 from __future__ import annotations
 
@@ -25,11 +25,11 @@ import csv
 import json
 from collections import defaultdict
 
-from analysis_tables import challenge_coverage
-from common import DATA, EXTRACTIONS_DIR, OPINIONS_DIR, OUTPUT_DIR, norm_ws, read_json
-from dedupe import duplicate_map
-from queries import QUERY_GROUPS
-from schema import DNA_TECH_CATEGORIES, EVIDENCE_ITEM, EXTRACTION_SCHEMA
+from src.analysis_tables import challenge_coverage
+from src.common import DATA, EXTRACTIONS_DIR, OPINIONS_DIR, OUTPUT_DIR, norm_ws, read_json
+from src.dedupe import duplicate_map
+from src.queries import QUERY_GROUPS
+from src.schema import DNA_TECH_CATEGORIES, EVIDENCE_ITEM, EXTRACTION_SCHEMA
 
 META_COLS = ["cluster_id", "canonical_cluster_id", "is_duplicate", "caseName", "court_id", "court",
              "dateFiled", "citation", "docketNumber", "status", "matched_groups", "matched_tiers", "url",

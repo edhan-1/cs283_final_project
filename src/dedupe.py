@@ -7,7 +7,7 @@ and their texts overlap almost entirely (Jaccard similarity of 8-word shingles
 >= 0.85; page headers with different docket numbers don't matter). The lowest
 cluster id in a group is the canonical one.
 
-  python dedupe.py            # list duplicate groups among downloaded opinions
+  python -m src.dedupe            # list duplicate groups among downloaded opinions
 """
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ import csv
 import re
 from collections import defaultdict
 
-from common import DATA, OPINIONS_DIR, read_json
+from src.common import DATA, OPINIONS_DIR, read_json
 
 THRESHOLD = 0.85
 K = 8

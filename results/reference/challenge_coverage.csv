@@ -1,0 +1,88 @@
+group_by,label,total,documented_challenge,documented_no_objection,unknown,unknown_share
+court_level,court_of_last_resort,28,25,2,1,0.035714
+court_level,intermediate_appellate,216,131,2,83,0.384259
+court_level,trial,26,25,0,1,0.038462
+jurisdiction_system,federal,40,35,0,5,0.125
+jurisdiction_system,state,230,146,4,80,0.347826
+overall,All eligible items,270,181,4,85,0.314815
+state_or_circuit,11th Cir.,5,4,0,1,0.2
+state_or_circuit,2d Cir.,4,3,0,1,0.25
+state_or_circuit,3d Cir.,2,1,0,1,0.5
+state_or_circuit,4th Cir.,2,2,0,0,0.0
+state_or_circuit,6th Cir.,4,4,0,0,0.0
+state_or_circuit,7th Cir.,2,2,0,0,0.0
+state_or_circuit,8th Cir.,1,0,0,1,1.0
+state_or_circuit,9th Cir.,1,1,0,0,0.0
+state_or_circuit,Arizona,2,2,0,0,0.0
+state_or_circuit,C.D. Ill.,1,1,0,0,0.0
+state_or_circuit,California,25,13,0,12,0.48
+state_or_circuit,Colorado,1,0,0,1,1.0
+state_or_circuit,Connecticut,4,4,0,0,0.0
+state_or_circuit,D. Minn.,1,1,0,0,0.0
+state_or_circuit,D. Neb.,1,1,0,0,0.0
+state_or_circuit,D.C. Cir.,3,2,0,1,0.333333
+state_or_circuit,D.D.C.,2,2,0,0,0.0
+state_or_circuit,D.N.M.,1,1,0,0,0.0
+state_or_circuit,Delaware,3,3,0,0,0.0
+state_or_circuit,District of Columbia,2,1,1,0,0.0
+state_or_circuit,E.D.N.Y.,2,2,0,0,0.0
+state_or_circuit,Florida,5,4,0,1,0.2
+state_or_circuit,Georgia,2,2,0,0,0.0
+state_or_circuit,Illinois,10,5,0,5,0.5
+state_or_circuit,Indiana,7,6,0,1,0.142857
+state_or_circuit,Iowa,1,0,0,1,1.0
+state_or_circuit,Kansas,1,0,0,1,1.0
+state_or_circuit,Louisiana,12,5,0,7,0.583333
+state_or_circuit,M.D. Fla.,1,1,0,0,0.0
+state_or_circuit,M.D. La.,1,1,0,0,0.0
+state_or_circuit,M.D. Pa.,1,1,0,0,0.0
+state_or_circuit,Maryland,2,2,0,0,0.0
+state_or_circuit,Massachusetts,2,1,0,1,0.5
+state_or_circuit,Michigan,9,6,1,2,0.222222
+state_or_circuit,Minnesota,1,1,0,0,0.0
+state_or_circuit,Mississippi,1,1,0,0,0.0
+state_or_circuit,Missouri,1,1,0,0,0.0
+state_or_circuit,Montana,1,1,0,0,0.0
+state_or_circuit,N.D. Cal.,1,1,0,0,0.0
+state_or_circuit,Nebraska,4,4,0,0,0.0
+state_or_circuit,Nevada,1,1,0,0,0.0
+state_or_circuit,New Hampshire,1,1,0,0,0.0
+state_or_circuit,New Jersey,9,8,0,1,0.111111
+state_or_circuit,New Mexico,1,1,0,0,0.0
+state_or_circuit,New York,33,30,0,3,0.090909
+state_or_circuit,North Carolina,1,0,0,1,1.0
+state_or_circuit,Ohio,30,11,0,19,0.633333
+state_or_circuit,Oklahoma,1,1,0,0,0.0
+state_or_circuit,Pennsylvania,21,11,0,10,0.47619
+state_or_circuit,Rhode Island,3,2,1,0,0.0
+state_or_circuit,S.D. Cal.,1,1,0,0,0.0
+state_or_circuit,South Carolina,1,1,0,0,0.0
+state_or_circuit,Tennessee,5,2,0,3,0.6
+state_or_circuit,Texas,9,6,0,3,0.333333
+state_or_circuit,Utah,1,1,0,0,0.0
+state_or_circuit,Virginia,6,0,1,5,0.833333
+state_or_circuit,W.D. Mich.,1,1,0,0,0.0
+state_or_circuit,W.D.N.Y.,2,2,0,0,0.0
+state_or_circuit,Washington,8,6,0,2,0.25
+state_or_circuit,Wisconsin,2,1,0,1,0.5
+state_or_circuit,Wyoming,1,1,0,0,0.0
+technology_category,automated_license_plate_recognition,37,8,0,29,0.783784
+technology_category,ballistic_imaging_3d,7,7,0,0,0.0
+technology_category,cell_site_location_modeling,34,29,1,4,0.117647
+technology_category,cybercheck,2,2,0,0,0.0
+technology_category,dna_database_matching,2,0,1,1,0.5
+technology_category,facial_recognition,6,3,0,3,0.5
+technology_category,gunshot_detection,29,17,1,11,0.37931
+technology_category,other_algorithmic,15,12,0,3,0.2
+technology_category,other_biometric_recognition,10,7,0,3,0.3
+technology_category,other_dna_analysis,2,2,0,0,0.0
+technology_category,probabilistic_genotyping,126,94,1,31,0.246032
+technology_group,automated_license_plate_recognition,37,8,0,29,0.783784
+technology_group,ballistic_imaging_3d,7,7,0,0,0.0
+technology_group,cell_site_location_modeling,34,29,1,4,0.117647
+technology_group,cybercheck,2,2,0,0,0.0
+technology_group,dna,130,96,2,32,0.246154
+technology_group,facial_recognition,6,3,0,3,0.5
+technology_group,gunshot_detection,29,17,1,11,0.37931
+technology_group,other_algorithmic,15,12,0,3,0.2
+technology_group,other_biometric_recognition,10,7,0,3,0.3

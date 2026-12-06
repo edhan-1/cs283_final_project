@@ -6,7 +6,7 @@ server returns, and the opinion fields available (via OPTIONS).
 """
 import json
 
-from common import CourtListener
+from src.common import CourtListener
 
 cl = CourtListener()
 print("Local budget log:", cl.budget())

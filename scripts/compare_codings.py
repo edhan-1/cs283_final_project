@@ -2,7 +2,7 @@
 """Compare two sets of codings field by field (e.g. a calibration run by another
 model against the accepted codings).
 
-  python compare_codings.py data/calib data/codings        # every id present in the first dir
+  python -m scripts.compare_codings data/calib data/codings        # every id present in the first dir
 """
 import json
 import sys
