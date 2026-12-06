@@ -23,8 +23,9 @@ from __future__ import annotations
 import argparse
 import csv
 import json
-from collections import Counter, defaultdict
+from collections import defaultdict
 
+from analysis_tables import challenge_coverage
 from common import DATA, EXTRACTIONS_DIR, OPINIONS_DIR, OUTPUT_DIR, norm_ws, read_json
 from dedupe import duplicate_map
 from queries import QUERY_GROUPS
@@ -148,25 +149,6 @@ def item_notes(filename):
                 raise ValueError(f"Duplicate evidence item {key} in {filename}")
             notes[key] = row
     return notes
-
-
-def challenge_coverage(items):
-    counts = defaultdict(Counter)
-    for item in items:
-        if not item["analysis_eligible"]:
-            continue
-        status = item["challenge_raised"]
-        counts["overall", "All eligible items"][status] += 1
-        for field in ("technology_group", "technology_category", "jurisdiction_system", "state_or_circuit", "court_level"):
-            counts[field, item[field] or "Unspecified"][status] += 1
-
-    rows = []
-    for (field, label), statuses in sorted(counts.items()):
-        total = statuses.total()
-        rows.append({"group_by": field, "label": label, "total": total,
-                     "documented_challenge": statuses["yes"], "documented_no_objection": statuses["no"],
-                     "unknown": statuses["unclear"], "unknown_share": round(statuses["unclear"] / total, 6)})
-    return rows
 
 
 def main():

@@ -11,3 +11,4 @@
 !/data/releases/2026-12-03/algorithmic-evidence-corpus-2026-12-03-public.zip
 .venv/
 __pycache__/
+/results/reproduced/
