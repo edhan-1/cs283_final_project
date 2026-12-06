@@ -1,0 +1,10 @@
+audit,determination,items
+hearsay_authentication,alternative_merits,2
+hearsay_authentication,different_basis_or_procedural,9
+hearsay_authentication,documented_jury_items,21
+hearsay_authentication,no_documented_jury_presentation,7
+hearsay_authentication,primary_merits,10
+hearsay_authentication,screened_items,28
+out_of_range,did_not_weigh_against_admission,2
+out_of_range,screened_items,8
+out_of_range,weighed_against_admission,6

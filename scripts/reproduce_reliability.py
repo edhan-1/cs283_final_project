@@ -10,6 +10,7 @@ from zipfile import BadZipFile
 from scripts.reproduce import CONFIG, ROOT, load_archive, select_analysis, write_csv
 
 REVIEW = ROOT / "data/annotations/reliability_arguments.csv"
+RULING_AUDIT = ROOT / "data/annotations/evidentiary_rulings_audit.csv"
 FACTORS = ("general_acceptance", "testing_validation")
 SCREEN = {"daubert_fre_702", "state_daubert_equivalent"}
 CELLS = ("both_credited", "general_acceptance_only", "testing_validation_only", "neither_credited")
@@ -213,6 +214,52 @@ def summarize_single_arguments(reviewed):
     return results
 
 
+def summarize_ruling_audit(path, items, rulings):
+    """Verify the audit screens and count the source-reviewed determinations."""
+    ruling_by_id = {ruling["cluster_id"]: ruling for ruling in rulings}
+    expected = {}
+    for item in items:
+        key = (item["cluster_id"], item["item_no"])
+        if "outside_validated_conditions" in item["reasoning_factors"].split("; "):
+            expected[("out_of_range", *key)] = item
+        if {"hearsay", "authentication"}.intersection(item["challenge_grounds"].split("; ")):
+            expected[("hearsay_authentication", *key)] = item
+    with path.open(newline="", encoding="utf-8") as stream:
+        records = list(csv.DictReader(stream))
+    keys = [(row["audit"], row["cluster_id"], row["item_no"]) for row in records]
+    if len(keys) != len(set(keys)) or set(keys) != expected.keys():
+        raise ValueError("The evidentiary rulings audit must cover each screened item once per audit.")
+
+    counts = Counter()
+    for key, row in zip(keys, records):
+        audit, cid, _ = key
+        item = expected[key]
+        jury = item["reached_factfinder"] == "yes" and ruling_by_id[cid]["trial_type"] == "jury"
+        if (row["documented_jury"] != str(jury) or row["court_level"] != item["court_level"]
+                or row["source_url"] != item["url"]):
+            raise ValueError(f"Audit metadata differs from the frozen corpus for {key}.")
+        determination = row["determination"]
+        if audit == "out_of_range":
+            allowed = {"weighed_against_admission", "did_not_weigh_against_admission"}
+        elif jury:
+            allowed = {"primary_merits", "alternative_merits", "different_basis_or_procedural"}
+        else:
+            allowed = {"no_documented_jury_presentation"}
+        if determination not in allowed or not row["note"]:
+            raise ValueError(f"Invalid or unexplained audit determination for {key}.")
+        merits = allowed - {"no_documented_jury_presentation", "different_basis_or_procedural"}
+        if determination in merits and not row["source_passage"]:
+            raise ValueError(f"Missing source passage for audit determination {key}.")
+        counts[audit, determination] += 1
+        counts[audit, "screened_items"] += 1
+        if jury and audit == "hearsay_authentication":
+            counts[audit, "documented_jury_items"] += 1
+    return [
+        {"audit": audit, "determination": determination, "items": n}
+        for (audit, determination), n in sorted(counts.items())
+    ]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, default=ROOT / "results/reproduced")
@@ -220,7 +267,7 @@ def main():
     try:
         config = json.loads(CONFIG.read_text(encoding="utf-8"))
         _, tables = load_archive(ROOT / config["archive"])
-        _, items = select_analysis(tables)
+        rulings, items = select_analysis(tables)
         reviewed = load_review(REVIEW, items)
         tables = {
             "reliability_pairs": summarize_review([
@@ -229,6 +276,7 @@ def main():
             "admissibility_by_standard_and_stage": summarize_corpus(items, config["outcome_groups"]),
             "reliability_arguments_by_standard_and_stage": summarize_arguments(reviewed),
             "single_reliability_arguments": summarize_single_arguments(reviewed),
+            "evidentiary_rulings_audit_counts": summarize_ruling_audit(RULING_AUDIT, items, rulings),
         }
         args.output_dir.mkdir(parents=True, exist_ok=True)
         for name, rows in tables.items():

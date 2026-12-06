@@ -5,6 +5,7 @@
 !/data/annotations/
 /data/annotations/*
 !/data/annotations/reliability_arguments.csv
+!/data/annotations/evidentiary_rulings_audit.csv
 !/data/releases/
 /data/releases/*
 !/data/releases/2026-12-03/
